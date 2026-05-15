@@ -1,0 +1,940 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2820
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Saturn Strategies - \uc0\u31215 \u20998 \u31574 \u30053 \u28145 \u24230 \u20998 \u26512 </title>\
+    <style>\
+        :root \{\
+            --bg: #0a0e17;\
+            --card-bg: #111827;\
+            --card-border: #1e293b;\
+            --text: #e2e8f0;\
+            --text-secondary: #94a3b8;\
+            --accent: #00a6d2;\
+            --accent-gold: #f59e0b;\
+            --accent-green: #10b981;\
+            --accent-red: #ef4444;\
+            --accent-orange: #f97316;\
+            --gradient-1: linear-gradient(135deg, #0a0e17 0%, #111827 100%);\
+            --gradient-accent: linear-gradient(135deg, #00a6d2 0%, #0ea5e9 100%);\
+        \}\
+\
+        * \{\
+            margin: 0;\
+            padding: 0;\
+            box-sizing: border-box;\
+        \}\
+\
+        body \{\
+            background: var(--bg);\
+            color: var(--text);\
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;\
+            line-height: 1.7;\
+            -webkit-font-smoothing: antialiased;\
+        \}\
+\
+        .slide \{\
+            min-height: 100vh;\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            padding: 60px 40px;\
+            position: relative;\
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);\
+            background: var(--gradient-1);\
+            overflow: hidden;\
+        \}\
+\
+        .slide::before \{\
+            content: '';\
+            position: absolute;\
+            top: -50%;\
+            right: -50%;\
+            width: 100%;\
+            height: 100%;\
+            background: radial-gradient(circle, rgba(0, 166, 210, 0.03) 0%, transparent 70%);\
+            pointer-events: none;\
+        \}\
+\
+        .slide-container \{\
+            width: 100%;\
+            max-width: 1100px;\
+            position: relative;\
+            z-index: 1;\
+        \}\
+\
+        /* Cover Slide */\
+        .slide-cover \{\
+            flex-direction: column;\
+            text-align: center;\
+            background: var(--gradient-1);\
+        \}\
+        .slide-cover .cover-badge \{\
+            display: inline-block;\
+            padding: 8px 20px;\
+            border: 1px solid rgba(0, 166, 210, 0.4);\
+            border-radius: 50px;\
+            font-size: 13px;\
+            letter-spacing: 3px;\
+            text-transform: uppercase;\
+            color: var(--accent);\
+            margin-bottom: 32px;\
+            background: rgba(0, 166, 210, 0.05);\
+        \}\
+        .slide-cover h1 \{\
+            font-size: clamp(42px, 6vw, 72px);\
+            font-weight: 800;\
+            letter-spacing: -1px;\
+            background: var(--gradient-accent);\
+            -webkit-background-clip: text;\
+            -webkit-text-fill-color: transparent;\
+            background-clip: text;\
+            margin-bottom: 16px;\
+        \}\
+        .slide-cover .subtitle \{\
+            font-size: 20px;\
+            color: var(--text-secondary);\
+            margin-bottom: 40px;\
+            font-weight: 300;\
+            letter-spacing: 1px;\
+        \}\
+        .slide-cover .meta \{\
+            font-size: 13px;\
+            color: rgba(148, 163, 184, 0.7);\
+            letter-spacing: 2px;\
+        \}\
+        .divider-line \{\
+            width: 60px;\
+            height: 2px;\
+            background: var(--accent);\
+            margin: 24px auto;\
+            border-radius: 1px;\
+        \}\
+\
+        /* Section Title */\
+        .section-title \{\
+            font-size: 32px;\
+            font-weight: 700;\
+            margin-bottom: 8px;\
+            letter-spacing: -0.5px;\
+        \}\
+        .section-title span \{\
+            color: var(--accent);\
+        \}\
+        .section-subtitle \{\
+            font-size: 14px;\
+            color: var(--text-secondary);\
+            margin-bottom: 40px;\
+            letter-spacing: 1px;\
+        \}\
+\
+        /* Cards */\
+        .card-grid \{\
+            display: grid;\
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\
+            gap: 20px;\
+            margin-bottom: 24px;\
+        \}\
+        .card \{\
+            background: var(--card-bg);\
+            border: 1px solid var(--card-border);\
+            border-radius: 16px;\
+            padding: 28px;\
+            transition: transform 0.2s, border-color 0.3s;\
+        \}\
+        .card:hover \{\
+            border-color: rgba(0, 166, 210, 0.4);\
+            transform: translateY(-2px);\
+        \}\
+        .card h3 \{\
+            font-size: 16px;\
+            color: var(--accent);\
+            margin-bottom: 16px;\
+            letter-spacing: 1px;\
+            text-transform: uppercase;\
+        \}\
+        .card .value \{\
+            font-size: 40px;\
+            font-weight: 800;\
+            letter-spacing: -1px;\
+            background: var(--gradient-accent);\
+            -webkit-background-clip: text;\
+            -webkit-text-fill-color: transparent;\
+            background-clip: text;\
+        \}\
+        .card .label \{\
+            font-size: 13px;\
+            color: var(--text-secondary);\
+            margin-top: 4px;\
+        \}\
+\
+        /* Tables */\
+        .table-wrapper \{\
+            overflow-x: auto;\
+            margin-bottom: 24px;\
+            border-radius: 12px;\
+            border: 1px solid var(--card-border);\
+        \}\
+        table \{\
+            width: 100%;\
+            border-collapse: collapse;\
+            background: var(--card-bg);\
+            font-size: 14px;\
+        \}\
+        th \{\
+            background: rgba(0, 166, 210, 0.08);\
+            color: var(--accent);\
+            padding: 14px 18px;\
+            text-align: left;\
+            font-weight: 600;\
+            letter-spacing: 1px;\
+            text-transform: uppercase;\
+            font-size: 12px;\
+            border-bottom: 1px solid var(--card-border);\
+        \}\
+        td \{\
+            padding: 12px 18px;\
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);\
+            color: var(--text);\
+        \}\
+        tr:last-child td \{\
+            border-bottom: none;\
+        \}\
+        tr:hover td \{\
+            background: rgba(0, 166, 210, 0.02);\
+        \}\
+        .badge \{\
+            display: inline-block;\
+            padding: 4px 10px;\
+            border-radius: 20px;\
+            font-size: 12px;\
+            font-weight: 600;\
+            letter-spacing: 0.5px;\
+        \}\
+        .badge-low \{\
+            background: rgba(16, 185, 129, 0.1);\
+            color: var(--accent-green);\
+        \}\
+        .badge-mid \{\
+            background: rgba(245, 158, 11, 0.1);\
+            color: var(--accent-gold);\
+        \}\
+        .badge-high \{\
+            background: rgba(239, 68, 68, 0.1);\
+            color: var(--accent-red);\
+        \}\
+        .badge-best \{\
+            background: rgba(0, 166, 210, 0.1);\
+            color: var(--accent);\
+        \}\
+        .badge-star \{\
+            background: rgba(245, 158, 11, 0.15);\
+            color: var(--accent-gold);\
+            font-weight: 700;\
+        \}\
+\
+        /* Insights */\
+        .insight-block \{\
+            background: var(--card-bg);\
+            border: 1px solid var(--card-border);\
+            border-radius: 16px;\
+            padding: 28px;\
+            margin-bottom: 20px;\
+            border-left: 3px solid var(--accent);\
+        \}\
+        .insight-block h3 \{\
+            font-size: 18px;\
+            margin-bottom: 12px;\
+            letter-spacing: 1px;\
+        \}\
+        .insight-block p,\
+        .insight-block li \{\
+            color: var(--text-secondary);\
+            font-size: 14px;\
+            margin-bottom: 6px;\
+        \}\
+        .insight-block ul \{\
+            padding-left: 18px;\
+        \}\
+        .insight-block li \{\
+            margin-bottom: 8px;\
+        \}\
+\
+        .risk-warning \{\
+            border-left-color: var(--accent-red);\
+            background: rgba(239, 68, 68, 0.03);\
+        \}\
+        .risk-warning h3 \{\
+            color: var(--accent-red);\
+        \}\
+\
+        /* Tags */\
+        .tag \{\
+            display: inline-block;\
+            padding: 6px 14px;\
+            border-radius: 6px;\
+            font-size: 12px;\
+            font-weight: 600;\
+            letter-spacing: 0.5px;\
+            margin-right: 8px;\
+            margin-bottom: 8px;\
+        \}\
+        .tag-curve \{\
+            background: rgba(16, 185, 129, 0.1);\
+            color: var(--accent-green);\
+        \}\
+        .tag-pendle \{\
+            background: rgba(239, 68, 68, 0.1);\
+            color: var(--accent-red);\
+        \}\
+        .tag-morpho \{\
+            background: rgba(139, 92, 246, 0.1);\
+            color: #a78bfa;\
+        \}\
+        .tag-saturn \{\
+            background: rgba(0, 166, 210, 0.1);\
+            color: var(--accent);\
+        \}\
+\
+        /* Highlight text */\
+        .highlight \{\
+            color: var(--accent-gold);\
+            font-weight: 600;\
+        \}\
+        .highlight-red \{\
+            color: var(--accent-red);\
+            font-weight: 600;\
+        \}\
+\
+        /* Navigation dots */\
+        .slide-nav \{\
+            position: fixed;\
+            right: 30px;\
+            top: 50%;\
+            transform: translateY(-50%);\
+            z-index: 100;\
+            display: flex;\
+            flex-direction: column;\
+            gap: 12px;\
+        \}\
+        .slide-nav a \{\
+            width: 10px;\
+            height: 10px;\
+            border-radius: 50%;\
+            background: rgba(148, 163, 184, 0.3);\
+            transition: all 0.3s;\
+            display: block;\
+        \}\
+        .slide-nav a:hover,\
+        .slide-nav a.active \{\
+            background: var(--accent);\
+            transform: scale(1.5);\
+        \}\
+\
+        .footer-note \{\
+            text-align: center;\
+            color: rgba(148, 163, 184, 0.5);\
+            font-size: 12px;\
+            margin-top: 20px;\
+            letter-spacing: 1px;\
+        \}\
+\
+        @media (max-width: 768px) \{\
+            .slide \{\
+                padding: 40px 20px;\
+            \}\
+            .section-title \{\
+                font-size: 24px;\
+            \}\
+            .card-grid \{\
+                grid-template-columns: 1fr;\
+            \}\
+            th,\
+            td \{\
+                padding: 10px 12px;\
+                font-size: 12px;\
+            \}\
+            .slide-nav \{\
+                display: none;\
+            \}\
+        \}\
+    </style>\
+</head>\
+<body>\
+\
+    <!-- Slide Navigation -->\
+    <nav class="slide-nav" id="slideNav">\
+        <a href="#slide1" class="active" title="\uc0\u23553 \u38754 "></a>\
+        <a href="#slide2" title="\uc0\u30446 \u24405 "></a>\
+        <a href="#slide3" title="\uc0\u39033 \u30446 \u22522 \u26412 \u38754 "></a>\
+        <a href="#slide4" title="\uc0\u31574 \u30053 \u20307 \u31995 \u24635 \u35272 "></a>\
+        <a href="#slide5" title="16\uc0\u22823 \u31574 \u30053 \u20840 \u35272 "></a>\
+        <a href="#slide6" title="\uc0\u31215 \u20998 \'d7\u39118 \u38505 \u25490 \u34892 "></a>\
+        <a href="#slide7" title="\uc0\u39118 \u38505 -\u25910 \u30410 \u30697 \u38453 "></a>\
+        <a href="#slide8" title="\uc0\u20195 \u24065 \u25112 \u30053 \u20998 \u24037 "></a>\
+        <a href="#slide9" title="\uc0\u28608 \u21169 \u35774 \u35745 \u24847 \u22270 "></a>\
+        <a href="#slide10" title="\uc0\u29983 \u24577 \u25972 \u21512 "></a>\
+        <a href="#slide11" title="\uc0\u20851 \u38190 \u39118 \u38505 \u25552 \u31034 "></a>\
+        <a href="#slide12" title="\uc0\u26680 \u24515 \u27934 \u23519 \u19982 \u24314 \u35758 "></a>\
+        <a href="#slide13" title="\uc0\u23614 \u39029 "></a>\
+    </nav>\
+\
+    <!-- ==================== Slide 1: \uc0\u23553 \u38754  ==================== -->\
+    <section class="slide slide-cover" id="slide1">\
+        <div class="slide-container">\
+            <div class="cover-badge">Product Research \'b7 Saturn Credit</div>\
+            <h1>Saturn Strategies</h1>\
+            <p class="subtitle">\uc0\u31215 \u20998 \u31574 \u30053 \u28145 \u24230 \u20998 \u26512  \'b7 USDat/sUSDat \u22810 \u21327 \u35758 \u28608 \u21169 \u20307 \u31995 \u20840 \u35299 </p>\
+            <div class="divider-line"></div>\
+            <p class="meta">\uc0\u25968 \u25454 \u26469 \u28304 \u65306 Saturn\u23448 \u32593  \'b7 RootData &nbsp;|&nbsp; 2026\u24180 5\u26376  &nbsp;|&nbsp; \u26426 \u23494  \'b7 \u20869 \u37096 \u21442 \u32771 </p>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 2: \uc0\u30446 \u24405  ==================== -->\
+    <section class="slide" id="slide2">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u30446  <span>\u24405 </span></h2>\
+            <div class="divider-line" style="margin:16px 0 32px 0;"></div>\
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">\
+                <div class="card">\
+                    <h3>01</h3>\
+                    <p style="font-size:18px;font-weight:600;">\uc0\u39033 \u30446 \u22522 \u26412 \u38754 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u34701 \u36164 \'b7\u22242 \u38431 \'b7RootData\u21487 \u26680 \u23454 \u20449 \u24687 </p>\
+                </div>\
+                <div class="card">\
+                    <h3>02</h3>\
+                    <p style="font-size:18px;font-weight:600;">\uc0\u31574 \u30053 \u20307 \u31995 \u24635 \u35272 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">16\uc0\u31574 \u30053 \'b74\u21327 \u35758 \'b730\'d7\u26368 \u39640 \u20493 \u29575 </p>\
+                </div>\
+                <div class="card">\
+                    <h3>03</h3>\
+                    <p style="font-size:18px;font-weight:600;">16\uc0\u22823 \u31574 \u30053 \u20840 \u35272 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">Curve\'b7Pendle\'b7Morpho\'b7Saturn</p>\
+                </div>\
+                <div class="card">\
+                    <h3>04</h3>\
+                    <p style="font-size:18px;font-weight:600;">\uc0\u31215 \u20998 \'d7\u39118 \u38505 \u25490 \u34892 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u32508 \u21512 \u35780 \u32423 \'b7\u26368 \u20248 \u31574 \u30053 \u31579 \u36873 </p>\
+                </div>\
+                <div class="card">\
+                    <h3>05</h3>\
+                    <p style="font-size:18px;font-weight:600;">\uc0\u39118 \u38505 -\u25910 \u30410 \u30697 \u38453 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u35937 \u38480 \u23450 \u20301 \'b7\u31574 \u30053 \u20998 \u24067 \u21487 \u35270 \u21270 </p>\
+                </div>\
+                <div class="card">\
+                    <h3>06</h3>\
+                    <p style="font-size:18px;font-weight:600;">\uc0\u26680 \u24515 \u27934 \u23519 \u19982 \u24635 \u32467 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u28608 \u21169 \u36923 \u36753 \'b7\u20195 \u24065 \u23450 \u20301 \'b7\u29983 \u24577 \u25972 \u21512 </p>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 3: \uc0\u39033 \u30446 \u22522 \u26412 \u38754  ==================== -->\
+    <section class="slide" id="slide3">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u39033 \u30446 <span>\u22522 \u26412 \u38754 </span></h2>\
+            <p class="section-subtitle">SATURN \'b7 \uc0\u25353  RootData \u25910 \u24405 \u21475 \u24452 \u25972 \u29702 </p>\
+\
+            <div class="card" style="margin-bottom:24px;">\
+                <h3>\uc0\u55357 \u56496  \u34701 \u36164 \u20449 \u24687 \u65288 RootData \u21487 \u26680 \u23454 \u65289 </h3>\
+                <p class="value" style="font-size:48px;">$0.8M</p>\
+                <p class="label">\uc0\u34701 \u36164 \u26102 \u38388  \'b7 2026\u24180 1\u26376 16\u26085 </p>\
+                <p style="color:var(--text-secondary);font-size:12px;margin-top:8px;">\uc0\u27880 \u65306 \u23186 \u20307 \u25552 \u21450 \u21518 \u32493  $2M Seed\u65292 \u27492 \u22788 \u20165 \u23637 \u31034  RootData \u24050 \u25259 \u38706 \u30340 \u30830 \u23450 \u36718 \u27425 </p>\
+            </div>\
+\
+            <div class="table-wrapper">\
+                <table>\
+                    <thead>\
+                        <tr>\
+                            <th>\uc0\u35282 \u33394 </th>\
+                            <th>\uc0\u22995 \u21517 </th>\
+                            <th>\uc0\u32972 \u26223 \u65288 RootData \u25259 \u38706 \u65289 </th>\
+                        </tr>\
+                    </thead>\
+                    <tbody>\
+                        <tr>\
+                            <td><span class="badge badge-best">CEO</span></td>\
+                            <td>Kevin Li</td>\
+                            <td>\uc0\u21069  ParaFi Capital\u12289 Artemis\u65307 \u23486 \u22805 \u27861 \u23612 \u20122 \u22823 \u23398 \u32972 \u26223 </td>\
+                        </tr>\
+                        <tr>\
+                            <td><span class="badge badge-mid">COO</span></td>\
+                            <td>Ellis Osborn</td>\
+                            <td>RootData \uc0\u39033 \u30446 \u22242 \u38431 \u23383 \u27573 \u24050 \u21015 \u20986 \u65292 \u20844 \u24320 \u23653 \u21382 \u36739 \u23569 </td>\
+                        </tr>\
+                        <tr>\
+                            <td><span class="badge badge-low">CTO</span></td>\
+                            <td>Seb</td>\
+                            <td>RootData \uc0\u24050 \u21015 \u21517 \u25216 \u26415 \u36127 \u36131 \u20154 \u65292 \u20844 \u24320 \u20449 \u24687 \u26377 \u38480 </td>\
+                        </tr>\
+                    </tbody>\
+                </table>\
+            </div>\
+            <p class="footer-note">\uc0\u25968 \u25454 \u26469 \u28304 \u65306 RootData \'b7 \u26410 \u26126 \u30830 \u25259 \u38706 \u37096 \u20998 \u24050 \u20570 \u26631 \u27880 </p>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 4: \uc0\u31574 \u30053 \u20307 \u31995 \u24635 \u35272  ==================== -->\
+    <section class="slide" id="slide4">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u31574 \u30053 \u20307 \u31995 <span>\u24635 \u35272 </span></h2>\
+            <p class="section-subtitle">16\uc0\u20010 \u31574 \u30053  \'b7 4\u22823 \u21327 \u35758  \'b7 \u21452 \u20195 \u24065 \u39537 \u21160 </p>\
+\
+            <div class="card-grid">\
+                <div class="card" style="text-align:center;">\
+                    <p class="value">16</p>\
+                    <p class="label">\uc0\u24635 \u31574 \u30053 \u25968 </p>\
+                </div>\
+                <div class="card" style="text-align:center;">\
+                    <p class="value">4</p>\
+                    <p class="label">\uc0\u35206 \u30422 \u21327 \u35758 </p>\
+                </div>\
+                <div class="card" style="text-align:center;">\
+                    <p class="value">30\'d7</p>\
+                    <p class="label">\uc0\u26368 \u39640 \u31215 \u20998 \u20493 \u29575 </p>\
+                </div>\
+                <div class="card" style="text-align:center;">\
+                    <p class="value">2</p>\
+                    <p class="label">\uc0\u20195 \u24065 \u31867 \u22411 </p>\
+                    <p style="color:var(--text-secondary);font-size:12px;">USDat \'b7 sUSDat</p>\
+                </div>\
+            </div>\
+\
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">\
+                <div class="card">\
+                    <h3><span class="tag tag-saturn">Saturn \uc0\u21407 \u29983 </span></h3>\
+                    <p style="font-size:24px;font-weight:700;">2\uc0\u20010 \u31574 \u30053 </p>\
+                    <p style="color:var(--accent);">\uc0\u26368 \u39640  7\'d7</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">Hold USDat \'b7 Hold sUSDat<br>\uc0\u20837 \u38376 \u21451 \u22909 </p>\
+                </div>\
+                <div class="card">\
+                    <h3><span class="tag tag-curve">Curve Finance</span></h3>\
+                    <p style="font-size:24px;font-weight:700;">4\uc0\u20010 \u31574 \u30053 </p>\
+                    <p style="color:var(--accent-green);">\uc0\u26368 \u39640  20\'d7</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u31283 \u23450 \u24065 LP \'b7 \u20302 \u39118 \u38505 \u39640 \u22238 \u25253  \u9733 </p>\
+                </div>\
+                <div class="card">\
+                    <h3><span class="tag tag-pendle">Pendle</span></h3>\
+                    <p style="font-size:24px;font-weight:700;">8\uc0\u20010 \u31574 \u30053 </p>\
+                    <p style="color:var(--accent-red);">\uc0\u26368 \u39640  30\'d7</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">YT/LP \'b7 \uc0\u39640 \u39118 \u38505 \u39640 \u22238 \u25253 </p>\
+                </div>\
+                <div class="card">\
+                    <h3><span class="tag tag-morpho">Morpho</span></h3>\
+                    <p style="font-size:24px;font-weight:700;">2\uc0\u20010 \u31574 \u30053 </p>\
+                    <p style="color:#a78bfa;">\uc0\u26368 \u39640  2\'d7</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u20511 \u36151 \u25269 \u25276  \'b7 \u31283 \u20581 \u34917 \u20805 </p>\
+                </div>\
+            </div>\
+\
+            <div class="insight-block">\
+                <h3>\uc0\u55357 \u56593  \u21452 \u20195 \u24065 \u23450 \u20301 </h3>\
+                <p><strong>USDat</strong>\uc0\u65288 6\u20010 \u31574 \u30053 \u65289 \u8594  \u27969 \u21160 \u24615 \u20837 \u21475 \u65306 Curve LP / Pendle LP</p>\
+                <p><strong>sUSDat</strong>\uc0\u65288 10\u20010 \u31574 \u30053 \u65289 \u8594  <span class="highlight">\u25910 \u30410 \u25429 \u33719  + \u31215 \u20998 \u25918 \u22823 \u26680 \u24515 </span></p>\
+                <p style="color:var(--text-secondary);font-size:12px;">\uc0\u55357 \u56481  sUSDat \u30340 \u31574 \u30053 \u35206 \u30422 \u36828 \u22810 \u20110  USDat\u65292 \u35828 \u26126 \u21327 \u35758 \u23558  sUSDat \u23450 \u20301 \u20026 \u26680 \u24515 \u36164 \u20135 \u36733 \u20307 </p>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 5: 16\uc0\u22823 \u31574 \u30053 \u20840 \u35272  ==================== -->\
+    <section class="slide" id="slide5">\
+        <div class="slide-container">\
+            <h2 class="section-title">16\uc0\u22823 \u31574 \u30053 <span>\u20840 \u35272 </span></h2>\
+            <p class="section-subtitle">\uc0\u25353 \u21327 \u35758 \u20998 \u32452  \'b7 \u23436 \u25972 \u31574 \u30053 \u26126 \u32454 </p>\
+\
+            <!-- Curve -->\
+            <h3 style="margin-bottom:12px;"><span class="tag tag-curve">Curve Finance</span> \uc0\u31283 \u23450 \u24065 \u27969 \u21160 \u24615  \'b7 \u20302 \u39118 \u38505 </h3>\
+            <div class="table-wrapper">\
+                <table>\
+                    <thead>\
+                        <tr><th>\uc0\u31574 \u30053 \u21517 \u31216 </th><th>\u20195 \u24065 </th><th>\u25805 \u20316 </th><th>\u31215 \u20998 \u20493 \u29575 </th></tr>\
+                    </thead>\
+                    <tbody>\
+                        <tr><td>Curve LP \'97 USDC/USDat</td><td>USDat</td><td>LP</td><td><span class="badge badge-best">20\'d7</span></td></tr>\
+                        <tr><td>Stake Curve LP \'97 USDC/USDat</td><td>USDat</td><td>STAKE</td><td><span class="badge badge-best">20\'d7</span></td></tr>\
+                        <tr><td>Curve LP \'97 USDC/sUSDat</td><td>sUSDat</td><td>LP</td><td><span class="badge badge-low">18\'d7</span></td></tr>\
+                        <tr><td>Stake Curve LP \'97 USDC/sUSDat</td><td>sUSDat</td><td>STAKE</td><td><span class="badge badge-low">18\'d7</span></td></tr>\
+                    </tbody>\
+                </table>\
+            </div>\
+\
+            <!-- Pendle -->\
+            <h3 style="margin-bottom:12px;"><span class="tag tag-pendle">Pendle</span> \uc0\u21033 \u29575 \u34893 \u29983 \u21697  \'b7 \u27880 \u24847 YT\u26102 \u38388 \u34928 \u20943 </h3>\
+            <div class="table-wrapper">\
+                <table>\
+                    <thead>\
+                        <tr><th>\uc0\u31574 \u30053 \u21517 \u31216 </th><th>\u20195 \u24065 </th><th>\u25805 \u20316 </th><th>\u31215 \u20998 \u20493 \u29575 </th></tr>\
+                    </thead>\
+                    <tbody>\
+                        <tr><td>Pendle LP \'97 USDat</td><td>USDat</td><td>LP</td><td><span class="badge badge-mid">15\'d7</span></td></tr>\
+                        <tr><td>Pendle Hold yt-USDat</td><td>USDat</td><td>BUY</td><td><span class="badge badge-high">30\'d7</span></td></tr>\
+                        <tr><td>Pendle LP \'97 sUSDat</td><td>sUSDat</td><td>LP</td><td>5\'d7</td></tr>\
+                        <tr><td>Pendle Hold yt-sUSDat</td><td>sUSDat</td><td>BUY</td><td><span class="badge badge-high">10\'d7</span></td></tr>\
+                        <tr><td>Pendle LP \'97 arUSDat</td><td>sUSDat</td><td>BUY</td><td>7.5\'d7</td></tr>\
+                        <tr><td>Pendle Hold yt-arUSDat</td><td>sUSDat</td><td>BUY</td><td><span class="badge badge-high">15\'d7</span></td></tr>\
+                        <tr><td>Pendle LP \'97 jrUSDat</td><td>sUSDat</td><td>LP</td><td>5\'d7</td></tr>\
+                        <tr><td>Pendle Hold yt-jrUSDat</td><td>sUSDat</td><td>BUY</td><td><span class="badge badge-high">10\'d7</span></td></tr>\
+                    </tbody>\
+                </table>\
+            </div>\
+\
+            <!-- Saturn & Morpho -->\
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">\
+                <div>\
+                    <h3 style="margin-bottom:12px;"><span class="tag tag-saturn">Saturn \uc0\u21407 \u29983 </span></h3>\
+                    <div class="table-wrapper">\
+                        <table>\
+                            <thead><tr><th>\uc0\u31574 \u30053 </th><th>\u25805 \u20316 </th><th>\u20493 \u29575 </th></tr></thead>\
+                            <tbody>\
+                                <tr><td>Hold USDat</td><td>BUY</td><td><span class="badge badge-mid">7\'d7</span></td></tr>\
+                                <tr><td>Hold sUSDat</td><td>STAKE</td><td>1\'d7</td></tr>\
+                            </tbody>\
+                        </table>\
+                    </div>\
+                </div>\
+                <div>\
+                    <h3 style="margin-bottom:12px;"><span class="tag tag-morpho">Morpho</span></h3>\
+                    <div class="table-wrapper">\
+                        <table>\
+                            <thead><tr><th>\uc0\u31574 \u30053 </th><th>\u25805 \u20316 </th><th>\u20493 \u29575 </th></tr></thead>\
+                            <tbody>\
+                                <tr><td>Supply sUSDat as Collateral</td><td>LEND</td><td>2\'d7</td></tr>\
+                                <tr><td>Lend AUSD</td><td>LEND</td><td>1\'d7</td></tr>\
+                            </tbody>\
+                        </table>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 6: \uc0\u31215 \u20998 \'d7\u39118 \u38505  \u32508 \u21512 \u25490 \u34892 \u27036  ==================== -->\
+    <section class="slide" id="slide6">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u31215 \u20998 \'d7\u39118 \u38505  <span>\u32508 \u21512 \u25490 \u34892 \u27036 </span></h2>\
+            <p class="section-subtitle">\uc0\u39118 \u38505 \u35843 \u25972 \u21518 \u25490 \u21517  \'b7 \u26368 \u20248 \u31574 \u30053 \u31579 \u36873 </p>\
+\
+            <div class="insight-block" style="border-left-color: var(--accent-green);">\
+                <h3>\uc0\u9733  \u26368 \u20248  \'b7 \u20302 \u39118 \u38505 \u39640 \u22238 \u25253 </h3>\
+                <p><strong>#1 Curve LP USDC/USDat + Stake</strong> \'97 <span class="badge badge-best">20\'d7</span> <span class="badge badge-low">\uc0\u20302 \u39118 \u38505 </span></p>\
+                <p style="color:var(--text-secondary);">\uc0\u8594  \u31283 \u23450 \u24065 \u27744 \u65292 \u20960 \u20046 \u38646 \u26080 \u24120 \u25439 \u22833 \u65292 LP+Stake \u21452 \u21152 \u25104 </p>\
+                <p style="margin-top:8px;"><strong>#3 Curve LP USDC/sUSDat + Stake</strong> \'97 <span class="badge badge-low">18\'d7</span> <span class="badge badge-low">\uc0\u20302 \u39118 \u38505 </span></p>\
+                <p style="color:var(--text-secondary);">\uc0\u8594  \u21516 \u20026 \u31283 \u23450 \u24065 \u23545 \u65292 \u39118 \u38505 \u26497 \u20302 \u65292 \u20493 \u29575 \u20248 \u31168 </p>\
+            </div>\
+\
+            <div class="insight-block" style="border-left-color: var(--accent-gold);">\
+                <h3>\uc0\u55357 \u56630  \u20837 \u38376  \'b7 \u21451 \u22909 </h3>\
+                <p><strong>#7 Hold USDat</strong> \'97 <span class="badge badge-mid">7\'d7</span> <span class="badge badge-low">\uc0\u20302 \u39118 \u38505 </span></p>\
+                <p style="color:var(--text-secondary);">\uc0\u8594  \u26368 \u31616 \u21333 \u30340 \u21442 \u19982 \u26041 \u24335 \u65292 \u26080 \u21327 \u35758 \u39118 \u38505 \u65292 \u36866 \u21512 \u26032 \u25163 </p>\
+            </div>\
+\
+            <div class="insight-block risk-warning">\
+                <h3>\uc0\u55357 \u56628  \u36827 \u38454  \'b7 \u39640 \u39118 \u38505 \u39640 \u22238 \u25253 </h3>\
+                <p><strong>#2 Pendle Hold yt-USDat</strong> \'97 <span class="badge badge-high">30\'d7</span> <span class="badge badge-high">\uc0\u39640 \u39118 \u38505 </span></p>\
+                <p style="color:var(--accent-red);">\uc0\u9888  YT\u20215 \u20540 \u38543 \u26102 \u38388 \u34928 \u20943 \u33267 \u21040 \u26399 \u24402 \u38646 \u65281 </p>\
+                <p style="margin-top:8px;"><strong>#5 yt-arUSDat (15\'d7) / #6 yt-sUSDat & yt-jrUSDat (10\'d7)</strong> \'97 <span class="badge badge-high">\uc0\u39640 \u39118 \u38505 </span></p>\
+                <p style="color:var(--accent-red);">\uc0\u9888  tranche\u32467 \u26500 \u22797 \u26434 \u65292 jrUSDat\u20026 \u27425 \u32423 \u26723 \u65292 \u20449 \u29992 \u39118 \u38505 \u21472 \u21152 </p>\
+            </div>\
+\
+            <div class="insight-block" style="border-left-color: #a78bfa;">\
+                <h3>\uc0\u55357 \u57315  \u31283 \u20581 \u34917 \u20805 </h3>\
+                <p><strong>#9 Supply sUSDat as Collateral (Morpho)</strong> \'97 <span class="badge badge-low">2\'d7</span> <span class="badge badge-low">\uc0\u20302 \u39118 \u38505 </span></p>\
+                <p style="color:var(--text-secondary);">\uc0\u8594  \u20511 \u36151 \u21327 \u35758 \u25269 \u25276 \u65292 \u28165 \u31639 \u39118 \u38505 \u21487 \u25511 </p>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 7: \uc0\u39118 \u38505 -\u25910 \u30410 \u30697 \u38453  ==================== -->\
+    <section class="slide" id="slide7">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u39118 \u38505 <span>-\u25910 \u30410 \u30697 \u38453 </span></h2>\
+            <p class="section-subtitle">\uc0\u31574 \u30053 \u35937 \u38480 \u20998 \u24067  \'b7 \u19968 \u30446 \u20102 \u28982 </p>\
+\
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">\
+                <div class="card" style="border-left: 3px solid var(--accent-green);">\
+                    <h3>\uc0\u10022  \u20302 \u39118 \u38505  \'b7 \u39640 \u22238 \u25253 </h3>\
+                    <p style="font-size:15px;font-weight:600;color:var(--accent-green);">\uc0\u26368 \u20248 \u35937 \u38480 </p>\
+                    <ul style="color:var(--text-secondary);font-size:13px;padding-left:18px;margin-top:8px;">\
+                        <li>Curve LP USDC/USDat <span class="badge badge-best">20\'d7</span></li>\
+                        <li>Curve LP USDC/sUSDat <span class="badge badge-low">18\'d7</span></li>\
+                    </ul>\
+                    <p style="color:var(--text-secondary);font-size:12px;margin-top:8px;">\uc0\u31283 \u23450 \u24065 \u27744  \'b7 \u20960 \u20046 \u26080 \u26080 \u24120 \u25439 \u22833 </p>\
+                </div>\
+                <div class="card" style="border-left: 3px solid var(--accent-red);">\
+                    <h3>\uc0\u9679  \u39640 \u39118 \u38505  \'b7 \u39640 \u22238 \u25253 </h3>\
+                    <p style="font-size:15px;font-weight:600;color:var(--accent-red);">\uc0\u20165 \u38480 \u36827 \u38454 \u29992 \u25143 </p>\
+                    <ul style="color:var(--text-secondary);font-size:13px;padding-left:18px;margin-top:8px;">\
+                        <li>yt-USDat <span class="badge badge-high">30\'d7</span></li>\
+                        <li>yt-arUSDat <span class="badge badge-high">15\'d7</span></li>\
+                        <li>yt-sUSDat / jrUSDat <span class="badge badge-high">10\'d7</span></li>\
+                    </ul>\
+                    <p style="color:var(--accent-red);font-size:12px;margin-top:8px;">\uc0\u9888  YT\u26102 \u38388 \u34928 \u20943  \'b7 tranche\u20449 \u29992 \u39118 \u38505 </p>\
+                </div>\
+                <div class="card" style="border-left: 3px solid var(--text-secondary);">\
+                    <h3>\uc0\u9675  \u20302 \u39118 \u38505  \'b7 \u20302 \u22238 \u25253 </h3>\
+                    <p style="font-size:15px;font-weight:600;color:var(--text-secondary);">\uc0\u20445 \u23432 \u37197 \u32622 </p>\
+                    <ul style="color:var(--text-secondary);font-size:13px;padding-left:18px;margin-top:8px;">\
+                        <li>Hold USDat <span class="badge badge-mid">7\'d7</span></li>\
+                        <li>Morpho Collateral 2\'d7</li>\
+                        <li>Hold sUSDat 1\'d7</li>\
+                    </ul>\
+                </div>\
+            </div>\
+\
+            <div class="insight-block" style="text-align:center;">\
+                <h3>\uc0\u55357 \u56481  \u26680 \u24515 \u32467 \u35770 </h3>\
+                <p style="font-size:16px;"><strong>Curve LP \uc0\u31574 \u30053 \u26159 \u39118 \u38505 \u25910 \u30410 \u27604 \u26368 \u20248 \u36873 \u25321 </strong></p>\
+                <p style="color:var(--text-secondary);">Morpho \uc0\u36866 \u21512 \u31283 \u20581 \u22411 \u36164 \u37329 \u37197 \u32622  &nbsp;|&nbsp; Pendle YT \u20165 \u36866 \u21512 \u23545 \u26426 \u21046 \u20805 \u20998 \u20102 \u35299 \u30340 \u36827 \u38454 \u29992 \u25143 </p>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 8: \uc0\u20195 \u24065 \u25112 \u30053 \u20998 \u24037  ==================== -->\
+    <section class="slide" id="slide8">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u20195 \u24065 <span>\u25112 \u30053 \u20998 \u24037 </span></h2>\
+            <p class="section-subtitle">\uc0\u21452 \u20195 \u24065 \u23450 \u20301 \u36923 \u36753 </p>\
+\
+            <div class="card-grid" style="grid-template-columns: 1fr 1fr;">\
+                <div class="card" style="text-align:center;">\
+                    <h3>USDat</h3>\
+                    <p style="font-size:36px;font-weight:800;">6</p>\
+                    <p style="color:var(--text-secondary);">\uc0\u35206 \u30422 \u31574 \u30053 \u25968 </p>\
+                    <p style="margin-top:12px;color:var(--accent);font-weight:600;">\uc0\u27969 \u21160 \u24615 \u20837 \u21475 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">Curve LP \'b7 Pendle LP<br>DEX\uc0\u20132 \u26131 \u23545  \'b7 \u20570 \u24066 </p>\
+                </div>\
+                <div class="card" style="text-align:center;border:1px solid rgba(245,158,11,0.3);">\
+                    <h3>sUSDat <span class="badge badge-star">\uc0\u26680 \u24515 </span></h3>\
+                    <p style="font-size:36px;font-weight:800;color:var(--accent-gold);">10</p>\
+                    <p style="color:var(--text-secondary);">\uc0\u35206 \u30422 \u31574 \u30053 \u25968 </p>\
+                    <p style="margin-top:12px;color:var(--accent-gold);font-weight:600;">\uc0\u25910 \u30410 \u25429 \u33719  \'b7 \u31215 \u20998 \u25918 \u22823 </p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u25269 \u25276  \'b7 \u29702 \u36130  \'b7 \u34893 \u29983 \u21697 <br>\u31215 \u20998 \u31995 \u32479 \u26680 \u24515 \u36733 \u20307 </p>\
+                </div>\
+            </div>\
+\
+            <div class="insight-block">\
+                <h3>\uc0\u55357 \u56589  \u20851 \u38190 \u21457 \u29616 </h3>\
+                <ul>\
+                    <li><strong>Hold sUSDat \uc0\u20165 \u32473  1\'d7</strong> \u8594  \u21327 \u35758 <span class="highlight-red">\u19981 \u40723 \u21169 \u34987 \u21160 \u25345 \u26377 </span> sUSDat</li>\
+                    <li>sUSDat \uc0\u24517 \u39035 <strong>\u37096 \u32626 \u21040 \u22806 \u37096 \u21327 \u35758 </strong>\u25165 \u33021 \u30495 \u27491 \u25429 \u33719 \u20215 \u20540 </li>\
+                    <li><strong>\uc0\u35774 \u35745 \u24847 \u22270 </strong>\u65306 USDat \u24341 \u36827 \u26469 \u65292 sUSDat \u29992 \u20986 \u21435 \u65292 \u24418 \u25104 \u36164 \u37329 \u24490 \u29615 </li>\
+                </ul>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 9: \uc0\u28608 \u21169 \u35774 \u35745 \u24847 \u22270  ==================== -->\
+    <section class="slide" id="slide9">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u28608 \u21169 \u20307 \u31995 <span>\u35774 \u35745 \u24847 \u22270 </span></h2>\
+            <p class="section-subtitle">\uc0\u20998 \u23618 \u28608 \u21169  \'b7 \u31934 \u20934 \u24341 \u23548 \u29992 \u25143 \u34892 \u20026 </p>\
+\
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">\
+                <div class="card" style="border-top: 3px solid var(--accent-red);">\
+                    <p style="font-size:32px;font-weight:800;color:var(--accent-red);">30\'d7</p>\
+                    <p style="font-weight:600;">Pendle YT</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u28608 \u21169 \u29992 \u25143 \u25215 \u25285 YT\u26102 \u38388 \u34928 \u20943 \u39118 \u38505 <br>\u21338 \u21462 \u39640 \u20493 \u29575 \u31215 \u20998 </p>\
+                </div>\
+                <div class="card" style="border-top: 3px solid var(--accent-green);">\
+                    <p style="font-size:32px;font-weight:800;color:var(--accent-green);">20\'d7</p>\
+                    <p style="font-weight:600;">Curve LP</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u25552 \u21319 DEX\u27969 \u21160 \u24615 \u28145 \u24230 <br>\u38477 \u20302 \u20132 \u26131 \u28369 \u28857 </p>\
+                </div>\
+                <div class="card" style="border-top: 3px solid var(--accent-gold);">\
+                    <p style="font-size:32px;font-weight:800;color:var(--accent-gold);">7\'d7</p>\
+                    <p style="font-weight:600;">Hold USDat</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u38477 \u20302 \u20934 \u20837 \u38376 \u27099 <br>\u21560 \u24341 \u26032 \u29992 \u25143 \u20837 \u22330 </p>\
+                </div>\
+                <div class="card" style="border-top: 3px solid var(--text-secondary);">\
+                    <p style="font-size:32px;font-weight:800;color:var(--text-secondary);">1-2\'d7</p>\
+                    <p style="font-weight:600;">Morpho / Hold sUSDat</p>\
+                    <p style="color:var(--text-secondary);font-size:13px;">\uc0\u20026 \u22522 \u30784 \u34892 \u20026 \u20445 \u24213 <br>\u19981 \u40723 \u21169 \u36538 \u24179 \u25345 \u26377 sUSDat</p>\
+                </div>\
+            </div>\
+\
+            <div class="insight-block">\
+                <h3>\uc0\u55356 \u57263  \u31574 \u30053 \u24847 \u22270 \u26126 \u30830 </h3>\
+                <p>Saturn \uc0\u36890 \u36807 <span class="highlight">\u24046 \u24322 \u21270 \u31215 \u20998 \u20493 \u29575 </span>\u31934 \u20934 \u35843 \u25511 \u36164 \u37329 \u27969 \u21521 \u65306 </p>\
+                <ul>\
+                    <li>\uc0\u39640 \u20493 \u29575 \u24341 \u23548 \u29992 \u25143 \u36827 \u20837  Pendle\u12289 Curve \u31561 \u22806 \u37096 \u21327 \u35758 </li>\
+                    <li>\uc0\u20302 \u20493 \u29575 \u20026 \u20445 \u23432 \u29992 \u25143 \u25552 \u20379 \u22522 \u30784 \u21442 \u19982 \u36873 \u39033 </li>\
+                    <li>1\'d7 \uc0\u30340  Hold sUSDat \u26126 \u30830 \u20256 \u36798 "\u19981 \u35201 \u21482 \u26159 \u25345 \u26377 \u65292 \u35201 \u29992 \u36215 \u26469 "\u30340 \u20449 \u21495 </li>\
+                </ul>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 10: \uc0\u29983 \u24577 \u25972 \u21512  ==================== -->\
+    <section class="slide" id="slide10">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u29983 \u24577 <span>\u25972 \u21512 \u28145 \u24230 </span></h2>\
+            <p class="section-subtitle">Saturn \'d7 Curve \'d7 Pendle \'d7 Morpho</p>\
+\
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">\
+                <div class="card" style="text-align:center;">\
+                    <p style="font-size:28px;">\uc0\u55357 \u56580 </p>\
+                    <p style="font-weight:600;">DEX \uc0\u27969 \u21160 \u24615 </p>\
+                    <span class="tag tag-curve">Curve</span>\
+                    <p style="color:var(--text-secondary);font-size:13px;margin-top:8px;">\uc0\u31283 \u23450 \u24065 \u27744  \'b7 \u20302 \u28369 \u28857 \u20132 \u26131 </p>\
+                </div>\
+                <div class="card" style="text-align:center;">\
+                    <p style="font-size:28px;">\uc0\u55357 \u56520 </p>\
+                    <p style="font-weight:600;">\uc0\u21033 \u29575 \u34893 \u29983 \u21697 </p>\
+                    <span class="tag tag-pendle">Pendle</span>\
+                    <p style="color:var(--text-secondary);font-size:13px;margin-top:8px;">YT/LP \'b7 \uc0\u25910 \u30410 \u20132 \u26131 </p>\
+                </div>\
+                <div class="card" style="text-align:center;">\
+                    <p style="font-size:28px;">\uc0\u55356 \u57318 </p>\
+                    <p style="font-weight:600;">\uc0\u20511 \u36151 \u24066 \u22330 </p>\
+                    <span class="tag tag-morpho">Morpho</span>\
+                    <p style="color:var(--text-secondary);font-size:13px;margin-top:8px;">\uc0\u25269 \u25276 \u20511 \u36151  \'b7 \u36164 \u37329 \u25928 \u29575 </p>\
+                </div>\
+            </div>\
+\
+            <div class="insight-block" style="text-align:center;">\
+                <h3>\uc0\u55357 \u56522  \u31574 \u30053 \u26377 \u25928 \u24615 \u39564 \u35777 </h3>\
+                <p style="font-size:20px;font-weight:700;color:var(--accent-gold);">Pendle TVL \uc0\u19978 \u32447 1\u22825 \u21363 \u31361 \u30772  $5M</p>\
+                <p style="color:var(--text-secondary);">\uc0\u22810 \u21327 \u35758 \u25972 \u21512 \u31574 \u30053 \u26174 \u33879 \u25193 \u22823 \u20102  USDat/sUSDat \u30340 \u20351 \u29992 \u22330 \u26223 <br>\u26377 \u21161 \u20110 \u24555 \u36895 \u24314 \u31435 \u29983 \u24577 \u25252 \u22478 \u27827 </p>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 11: \uc0\u20851 \u38190 \u39118 \u38505 \u25552 \u31034  ==================== -->\
+    <section class="slide" id="slide11">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u9888  \u20851 \u38190 <span>\u39118 \u38505 \u25552 \u31034 </span></h2>\
+\
+            <div class="insight-block risk-warning">\
+                <h3>\uc0\u55357 \u56628  Pendle YT \u31574 \u30053 \u39118 \u38505 </h3>\
+                <ul>\
+                    <li>YT\uc0\u65288 Yield Token\u65289 \u20215 \u20540 <strong>\u38543 \u26102 \u38388 \u34928 \u20943 </strong>\u65292 \u21040 \u26399 \u26085 \u20215 \u20540 <strong>\u24402 \u38646 </strong></li>\
+                    <li>\uc0\u19981 \u36866 \u21512 \u38271 \u26399 \u25345 \u26377 \u65292 \u20165 \u36866 \u21512 \u30701 \u26399 \u31215 \u20998 \u21338 \u24328 </li>\
+                    <li>arUSDat / jrUSDat \uc0\u20026  <strong>tranche \u32467 \u26500 </strong>\u65292 \u39118 \u38505 \u23618 \u32423 \u22797 \u26434 </li>\
+                    <li>jrUSDat \uc0\u20026 <strong>\u27425 \u32423 \u26723 </strong>\u65292 \u20449 \u29992 \u39118 \u38505 \u26368 \u39640 </li>\
+                </ul>\
+            </div>\
+\
+            <div class="insight-block" style="border-left-color: var(--accent-orange);">\
+                <h3>\uc0\u55357 \u57312  Morpho \u31574 \u30053 \u39118 \u38505 </h3>\
+                <ul>\
+                    <li>\uc0\u25269 \u25276 \u21697 \u23384 \u22312 <strong>\u28165 \u31639 \u39118 \u38505 </strong>\u65288 \u20294 \u25972 \u20307 \u21487 \u25511 \u65289 </li>\
+                    <li>\uc0\u38656 \u20851 \u27880 \u24066 \u22330 \u21095 \u28872 \u27874 \u21160 \u26102 \u30340 \u28165 \u31639 \u38408 \u20540 </li>\
+                </ul>\
+            </div>\
+\
+            <div class="insight-block" style="border-left-color: var(--text-secondary);">\
+                <h3>\uc0\u9898  \u36890 \u29992 \u39118 \u38505 </h3>\
+                <ul>\
+                    <li><strong>\uc0\u26234 \u33021 \u21512 \u32422 \u39118 \u38505 </strong>\u65306 \u25152 \u26377  DeFi \u21327 \u35758 \u30340 \u22266 \u26377 \u39118 \u38505 </li>\
+                    <li><strong>\uc0\u31215 \u20998 \u20215 \u20540 \u19981 \u30830 \u23450 \u24615 </strong>\u65306 \u31215 \u20998 \u26410 \u26469 \u20817 \u25442 \u27604 \u20363 \u26410 \u30830 \u23450 </li>\
+                    <li>\uc0\u21327 \u35758 \u22788 \u20110 \u26089 \u26399 \u38454 \u27573 \u65292 \u23384 \u22312 \u26410 \u30693 \u39118 \u38505 </li>\
+                </ul>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 12: \uc0\u26680 \u24515 \u27934 \u23519 \u19982 \u24314 \u35758  ==================== -->\
+    <section class="slide" id="slide12">\
+        <div class="slide-container">\
+            <h2 class="section-title">\uc0\u26680 \u24515 <span>\u27934 \u23519 \u19982 \u24314 \u35758 </span></h2>\
+\
+            <div class="insight-block">\
+                <h3>\uc0\u55357 \u56523  \u24635 \u32467 </h3>\
+                <ol style="padding-left:18px;">\
+                    <li>Saturn \uc0\u36890 \u36807  <strong>16\u20010 \u20998 \u23618 \u31574 \u30053 </strong>\u65292 \u26500 \u24314 \u20102 \u31934 \u23494 \u30340 \u22810 \u21327 \u35758 \u28608 \u21169 \u20307 \u31995 </li>\
+                    <li><strong>sUSDat \uc0\u26159 \u26680 \u24515 \u36164 \u20135 \u36733 \u20307 </strong>\u65288 10\u20010 \u31574 \u30053 \u65289 \u65292 USDat \u26159 \u27969 \u37327 \u20837 \u21475 \u65288 6\u20010 \u31574 \u30053 \u65289 </li>\
+                    <li>\uc0\u28608 \u21169 \u35774 \u35745 \u26377 \u26126 \u30830 \u30340 <strong>\u29992 \u25143 \u34892 \u20026 \u24341 \u23548 \u24847 \u22270 </strong>\u65292 \u20493 \u29575 \u26799 \u24230 \u31934 \u20934 \u35843 \u25511 \u36164 \u37329 \u27969 \u21521 </li>\
+                    <li>\uc0\u29983 \u24577 \u25972 \u21512 \u36895 \u24230 \u24555 \u65292 \u31574 \u30053 \u24050 \u34987 \u24066 \u22330 \u21021 \u27493 \u39564 \u35777 \u65288 Pendle TVL \u21333 \u26085 \u30772  $5M\u65289 </li>\
+                </ol>\
+            </div>\
+\
+            <div class="insight-block" style="border-left-color: var(--accent-green);">\
+                <h3>\uc0\u55357 \u56481  \u25805 \u20316 \u24314 \u35758 </h3>\
+                <table style="background:transparent;">\
+                    <tbody>\
+                        <tr>\
+                            <td style="border:none;padding:8px 16px;"><strong>\uc0\u36861 \u27714 \u25928 \u29575 </strong></td>\
+                            <td style="border:none;padding:8px 16px;">\uc0\u8594 </td>\
+                            <td style="border:none;padding:8px 16px;">Curve LP + Stake <span class="badge badge-best">20\'d7</span> <span class="badge badge-low">\uc0\u20302 \u39118 \u38505 </span></td>\
+                        </tr>\
+                        <tr>\
+                            <td style="border:none;padding:8px 16px;"><strong>\uc0\u31283 \u20581 \u37197 \u32622 </strong></td>\
+                            <td style="border:none;padding:8px 16px;">\uc0\u8594 </td>\
+                            <td style="border:none;padding:8px 16px;">Morpho Collateral <span class="badge badge-low">2\'d7</span></td>\
+                        </tr>\
+                        <tr>\
+                            <td style="border:none;padding:8px 16px;"><strong>\uc0\u20837 \u38376 \u20307 \u39564 </strong></td>\
+                            <td style="border:none;padding:8px 16px;">\uc0\u8594 </td>\
+                            <td style="border:none;padding:8px 16px;">Hold USDat <span class="badge badge-mid">7\'d7</span></td>\
+                        </tr>\
+                        <tr>\
+                            <td style="border:none;padding:8px 16px;"><strong>\uc0\u36827 \u38454 \u21338 \u21462 </strong></td>\
+                            <td style="border:none;padding:8px 16px;">\uc0\u8594 </td>\
+                            <td style="border:none;padding:8px 16px;">\uc0\u20165 \u25512 \u33616 \u29087 \u24713  Pendle \u30340 \u29992 \u25143 \u21442 \u19982  YT \u31574 \u30053 </td>\
+                        </tr>\
+                    </tbody>\
+                </table>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- ==================== Slide 13: \uc0\u23614 \u39029  ==================== -->\
+    <section class="slide slide-cover" id="slide13">\
+        <div class="slide-container" style="text-align:center;">\
+            <h1 style="font-size:56px;margin-bottom:24px;">Thank You</h1>\
+            <div class="divider-line"></div>\
+            <p style="color:var(--text-secondary);font-size:16px;">\uc0\u25968 \u25454 \u26469 \u28304 \u65306 Saturn\u23448 \u32593  \'b7 RootData</p>\
+            <p style="color:rgba(148,163,184,0.6);font-size:13px;margin-top:8px;">\uc0\u22768 \u26126 \u65306 \u26412 \u25253 \u21578 \u19981 \u26500 \u25104 \u25237 \u36164 \u24314 \u35758 \u65292 DeFi\u21327 \u35758 \u23384 \u22312 \u26234 \u33021 \u21512 \u32422 \u31561 \u22266 \u26377 \u39118 \u38505 </p>\
+            <p style="color:rgba(148,163,184,0.4);font-size:12px;margin-top:40px;">Saturn Strategies Research \'b7 2026\uc0\u24180 5\u26376 </p>\
+        </div>\
+    </section>\
+\
+    <script>\
+        // Scroll-based navigation highlighting\
+        const slides = document.querySelectorAll('.slide');\
+        const navLinks = document.querySelectorAll('.slide-nav a');\
+\
+        function updateActiveNav() \{\
+            let currentIndex = 0;\
+            const scrollPos = window.scrollY + window.innerHeight / 2;\
+\
+            slides.forEach((slide, index) => \{\
+                const slideTop = slide.offsetTop;\
+                const slideBottom = slideTop + slide.offsetHeight;\
+                if (scrollPos >= slideTop && scrollPos < slideBottom) \{\
+                    currentIndex = index;\
+                \}\
+            \});\
+\
+            navLinks.forEach((link, index) => \{\
+                link.classList.toggle('active', index === currentIndex);\
+            \});\
+        \}\
+\
+        window.addEventListener('scroll', updateActiveNav);\
+        updateActiveNav();\
+\
+        // Smooth scroll for nav links\
+        navLinks.forEach(link => \{\
+            link.addEventListener('click', function(e) \{\
+                e.preventDefault();\
+                const targetId = this.getAttribute('href').substring(1);\
+                const targetSlide = document.getElementById(targetId);\
+                if (targetSlide) \{\
+                    targetSlide.scrollIntoView(\{ behavior: 'smooth' \});\
+                \}\
+            \});\
+        \});\
+    </script>\
+\
+</body>\
+</html>}
